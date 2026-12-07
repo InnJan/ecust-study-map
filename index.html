@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11342e">
+  <meta name="description" content="查华理奉贤校区教室排课、连续无排课时段和图书馆人流。">
+  <title>华理自习地图</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a href="./" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>华理自习地图</a>
+    <nav aria-label="页面导航"><a href="#classrooms">查教室</a><a href="#library">图书馆</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-copy">
+      <p class="campus">华东理工大学 · 奉贤校区</p>
+      <h1 id="title">今天去哪自习？</h1>
+      <p>查 A 至 E 教的排课，看看哪间教室眼下没课、能空到几点。</p>
+    </div>
+    <div class="snapshot">
+      <p><span class="clock-dot" aria-hidden="true"></span><time id="clock">上海时间</time></p>
+      <strong id="hero-count">—</strong>
+      <span id="hero-label">符合查询条件的教室</span>
+    </div>
+  </section>
+
+  <section id="classrooms" class="classrooms" aria-labelledby="room-title">
+    <div class="section-head">
+      <div><h2 id="room-title">查教室</h2><p id="data-meta">正在读取排课数据</p></div>
+      <button type="button" id="now" class="button solid">查现在</button>
+    </div>
+    <form id="filters" class="filters">
+      <label>查询日期<input id="date" type="date" aria-label="查询日期" required></label>
+      <label>开始时间<input id="time" type="time" min="08:00" max="21:19" aria-label="开始时间" required></label>
+      <label>至少空闲<select id="duration"><option value="0">不限</option><option value="30">30 分钟</option><option value="45" selected>45 分钟</option><option value="60">1 小时</option><option value="90">1.5 小时</option><option value="120">2 小时</option></select></label>
+      <label>搜索教室<input id="search" type="search" placeholder="如 B301" autocomplete="off"></label>
+    </form>
+    <div class="building-bar" role="group" aria-label="按教学楼筛选">
+      <button type="button" class="chip" data-building="" aria-pressed="true">全部</button>
+      <button type="button" class="chip" data-building="A" aria-pressed="false">A 教</button>
+      <button type="button" class="chip" data-building="B" aria-pressed="false">B 教</button>
+      <button type="button" class="chip" data-building="C" aria-pressed="false">C 教</button>
+      <button type="button" class="chip" data-building="D" aria-pressed="false">D 教</button>
+      <button type="button" class="chip" data-building="E" aria-pressed="false">E 教</button>
+    </div>
+    <div class="results-head"><p id="status" role="status" aria-live="polite"></p><span class="legend"><i></i> 有排课</span></div>
+    <div id="rooms" class="room-grid" aria-label="教室查询结果"></div>
+    <div class="more-line"><button type="button" class="button" id="more" hidden>显示更多教室</button></div>
+    <p class="note">空闲时段按教务课表计算，实际开放、考试、临时借用和占座以现场为准。</p>
+  </section>
+
+  <section id="library" class="library" aria-labelledby="library-title">
+    <div class="section-head"><div><h2 id="library-title">图书馆</h2><p id="library-status" role="status">正在读取官网在馆人数</p></div><a class="button" href="https://lib.ecust.edu.cn/" target="_blank" rel="noopener noreferrer">图书馆官网</a></div>
+    <div class="library-grid">
+      <div class="library-card"><p>奉贤馆 · 在馆人数</p><strong id="fengxian">—</strong></div>
+      <div class="library-card"><p>徐汇馆 · 在馆人数</p><strong id="xuhui">—</strong></div>
+      <div class="library-card seats"><p>可预约座位</p><strong>官方选座</strong><span>微信搜索「华东理工大学图书馆」（ecust_lib），选择「座位预约」。</span></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap footer"><span>课表更新于 2026-12-07</span><div><a href="https://jwc.ecust.edu.cn/2026/0602/c3974a190815/page.htm" target="_blank" rel="noopener noreferrer">学校校历</a><a href="https://jwc.ecust.edu.cn/2021/1012/c3974a134801/page.htm" target="_blank" rel="noopener noreferrer">上课时间表</a></div></footer>
+<template id="room-template"><article class="room-card"><div class="room-top"><h3></h3><span class="span"></span></div><p></p><div class="periods"></div></article></template>
+</body>
+</html>
