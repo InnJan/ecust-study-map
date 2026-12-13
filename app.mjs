@@ -154,10 +154,11 @@ async function loadLibrary() {
     const timestamp = new Intl.DateTimeFormat('zh-CN', {
       timeZone:'Asia/Shanghai', month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23',
     }).format(new Date(data.fetchedAt));
-    info.textContent = (old ? '上次记录 · ' : '馆方人数 · ') + timestamp + '（上海时间）';
+    info.textContent = (old ? '上次记录 · ' : '馆方人数 · ') + timestamp + '（上海时间）'
+      + (old ? '。实时人数请连接校园网后查询。' : '');
 
   } catch {
-    info.textContent = '暂时无法读取官网人数，可点右侧进入官网查询。';
+    info.textContent = '暂无馆方人数记录。实时人数请连接校园网后查询。';
     ['fengxian', 'xuhui'].forEach(campus => { el(campus).textContent = '—'; });
   }
 }

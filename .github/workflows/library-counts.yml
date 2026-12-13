@@ -1,11 +1,6 @@
 name: Update library occupancy
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['scripts/update-library.mjs', '.github/workflows/library-counts.yml']
-  schedule:
-    - cron: '3,13,23,33,43,53 0-14 * * *'
 permissions:
   contents: write
 concurrency:
